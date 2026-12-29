@@ -113,6 +113,9 @@ h2[id]{scroll-margin-top:90px}nav{align-items:center}
 #mega strong{display:block;color:var(--accent);font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:4px}
 #mega a{display:block;margin:0;padding:8px 0;color:var(--fg);line-height:1.3}#mega b{display:block;font-size:16px}#mega small{display:block;color:var(--dim);font-size:13px}
 @media(min-width:720px){#mega{grid-template-columns:repeat(4,1fr)}}
+.stars{border:0;margin:0;padding:0;display:flex;flex-direction:row-reverse;justify-content:flex-end;gap:6px}.stars legend{padding:0;margin-bottom:2px}
+.rev .stars input{position:absolute;opacity:0;width:1px;height:1px}.stars label{font-size:36px;line-height:1.1;color:#8a5563;cursor:pointer}
+.stars input:checked~label{color:#ffc247}.stars input:focus-visible+label{outline:2px solid var(--accent)}.got{color:#ffc247;font-size:20px;letter-spacing:2px}
 </style>
 </head>
 <body>
@@ -194,6 +197,7 @@ h2[id]{scroll-margin-top:90px}nav{align-items:center}
 <strong>Worked with me? Leave a review.</strong>
 <label>Your name<input id="rn" required maxlength="60"></label>
 <label>Project<input id="rp" required maxlength="80"></label>
+<fieldset class="stars"><legend>Your rating</legend><input type="radio" name="star" id="s5" value="5" required><label for="s5" title="5 of 5 stars" aria-label="5 of 5 stars">★</label><input type="radio" name="star" id="s4" value="4" required><label for="s4" title="4 of 5 stars" aria-label="4 of 5 stars">★</label><input type="radio" name="star" id="s3" value="3" required><label for="s3" title="3 of 5 stars" aria-label="3 of 5 stars">★</label><input type="radio" name="star" id="s2" value="2" required><label for="s2" title="2 of 5 stars" aria-label="2 of 5 stars">★</label><input type="radio" name="star" id="s1" value="1" required><label for="s1" title="1 of 5 stars" aria-label="1 of 5 stars">★</label></fieldset>
 <label>Your review<textarea id="rt" rows="4" required maxlength="500"></textarea></label>
 <button>Send my review</button>
 <p id="rm" role="status" class="dim">After copying, paste it in an email to Pigmentathecolorist@gmail.com.</p>
@@ -249,20 +253,20 @@ if(!matchMedia("(prefers-reduced-motion:reduce)").matches)(function spin(){if(dr
 L.forEach((l,i)=>{const b=document.createElement("button"),cv=document.createElement("canvas");cv.width=320;cv.height=180;draw(cv,l.c);b.append(cv,l.n);
 b.onclick=()=>{show(i);document.querySelector(".viewer").scrollIntoView({behavior:"smooth",block:"center"})};$("looks").append(b)});
 $("pos").oninput=wipe;show(0);wipe();
-// Add only real reviews sent by clients: {name:"",project:"",text:""}
+// Add only real reviews sent by clients: {name:"",project:"",text:"",stars:5}
 const REVIEWS=[];
 const PROJECTS_DONE=0; // real number of finished projects; hidden while 0
 if(PROJECTS_DONE){$("count").textContent=PROJECTS_DONE+" projects graded";$("count").hidden=false}
-for(const v of REVIEWS){const q=document.createElement("blockquote"),f=document.createElement("footer");q.textContent=v.text;f.textContent=v.name+", "+v.project;q.append(f);$("reviews").append(q)}
+for(const v of REVIEWS){const q=document.createElement("blockquote"),f=document.createElement("footer");q.textContent=v.text;if(v.stars){const st=document.createElement("div");st.className="got";st.textContent="★".repeat(v.stars)+"☆".repeat(5-v.stars);st.setAttribute("aria-label",v.stars+" of 5 stars");q.prepend(st)}f.textContent=v.name+", "+v.project;q.append(f);$("reviews").append(q)}
 // Paste your free key from web3forms.com between the quotes to receive reviews directly
 const FORM_KEY="0903dac8-7787-4e65-9f15-ba5089284a7e";
 if(!FORM_KEY)$("rm").textContent="This opens your email app. Press send there to deliver your review.";
 else $("rm").textContent="Your review goes straight to Maisam.";
 $("rev").onsubmit=async e=>{e.preventDefault();const btn=$("rev").querySelector("button");
-const t=`Name: ${$("rn").value}\nProject: ${$("rp").value}\nReview: ${$("rt").value}`;
+const t=`Rating: ${$("rev").elements.star.value} of 5 stars\nName: ${$("rn").value}\nProject: ${$("rp").value}\nReview: ${$("rt").value}`;
 const mail=()=>{location.href="mailto:Pigmentathecolorist@gmail.com?subject="+encodeURIComponent("Review for Maisam")+"&body="+encodeURIComponent(t)};
 if(!FORM_KEY)return mail();btn.disabled=true;$("rm").textContent="Sending...";
-try{const res=await fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({access_key:FORM_KEY,subject:"New review for Maisam",name:$("rn").value,project:$("rp").value,message:$("rt").value})});
+try{const res=await fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({access_key:FORM_KEY,subject:"New review for Maisam",rating:$("rev").elements.star.value+" of 5 stars",name:$("rn").value,project:$("rp").value,message:$("rt").value})});
 const out=await res.json();if(!out.success)throw 0;$("rev").reset();$("rm").textContent="Thank you! Your review was sent."}
 catch(err){$("rm").textContent="Could not send. Please email Pigmentathecolorist@gmail.com."}btn.disabled=false};
 $("tb").onclick=()=>{$("pos").value=100;wipe()};$("ta").onclick=()=>{$("pos").value=0;wipe()};
