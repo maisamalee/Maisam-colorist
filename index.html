@@ -5,11 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Maisam Colorist | Color grading for film, music video and documentary</title>
 <meta name="description" content="Maisam is a remote colorist using DaVinci Resolve for films, music videos, documentaries and commercials.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;800&family=Sofia+Sans+Extra+Condensed:wght@800;900&display=swap">
 <style>
 /* Hallmark · redesign: full · theme: brand (#970B2D on neutral black) · genre: editorial · shape: photographic · job: hire */
 /* waived: 22 7b neutral grey with no tint is deliberate, a tint would shift how the graded pictures look */
 /* waived: 38iii the two-colour headings are the owner's request */
+/* waived: 1 the condensed face is only for the closing credit and name, which the owner asked for */
 /* waived: the Roboto display face is the owner's chosen look; the drawn sample frames stay until the owner uploads real stills */
 /* dropped "DaVinci Resolve colorist" · 54 eyebrow, the software is named in About and Questions */
 :root{color-scheme:dark;
@@ -120,19 +121,34 @@ h2{font-size:clamp(2.25rem,8vw,4rem);line-height:1.04}h2 span{display:block;colo
 .brand :focus-visible{outline-color:var(--color-gold)}
 @media(min-width:720px){.band{padding:var(--space-24) var(--space-12);margin-inline:0}}
 nav{margin-inline:calc(-1 * var(--space-4));padding-inline:var(--space-4)}
+:root{--font-poster:"Sofia Sans Extra Condensed","Roboto Condensed",Impact,sans-serif}
+.stage{padding-top:0;gap:var(--space-12)}
+.banner{position:relative;display:grid;align-items:end;min-height:max(520px,78svh);width:auto;justify-self:stretch;margin-inline:calc(-1 * var(--space-4));overflow:hidden;background:var(--color-paper-3)}
+.banner>*{grid-area:1/1}
+.banner>canvas,.banner>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:0}
+.banner>header{position:relative;z-index:1;margin-inline:auto;padding:var(--space-24) var(--space-4) var(--space-8);width:100%;max-width:none;background:linear-gradient(transparent,color-mix(in oklab,var(--color-scrim) 72%,transparent) 30%,var(--color-paper))}
+.banner h1{font-size:clamp(3rem,11vw,6.5rem)}.banner header .dim{color:var(--color-ink)}
+#sound{position:absolute;top:var(--space-3);right:var(--space-3);z-index:2;background:var(--color-paper-3);border-radius:var(--radius-pill);padding:var(--space-2) var(--space-4)}
+.end{text-align:center;padding-top:var(--space-24)}.end p{margin-inline:auto}
+.credit,.giant{font-family:var(--font-poster);font-weight:900;text-transform:uppercase}
+.credit{font-size:clamp(3.25rem,13vw,8rem);line-height:.95;color:var(--color-muted)}.credit span{color:var(--color-ink)}
+.list{color:var(--color-ink-2)}
+.giant{display:block;width:100%;height:auto;fill:var(--color-accent);font-size:230px;margin-top:var(--space-8)}
 </style>
 </head>
 <body>
 <div class="wrap">
 <nav><strong>MAISAM COLORIST</strong><button id="mbtn" aria-expanded="false" aria-controls="mega">Menu</button>
-<div id="mega" hidden><div><strong>Work</strong><a href="#work"><b>My approach</b><small>A look of your own</small></a><a href="#what"><b>What I do</b><small>Before and after</small></a><a href="#space"><b>3D color</b><small>See color in a cube</small></a></div><div><strong>Services</strong><a href="#services"><b>Services</b><small>Film, music, documentary</small></a><a href="#how"><b>How we work</b><small>Four simple steps</small></a><a href="#terms"><b>Working terms</b><small>Test grade and delivery</small></a></div><div><strong>About</strong><a href="#about"><b>About me</b><small>Who I am</small></a><a href="#rhead"><b>Reviews</b><small>From clients</small></a><a href="#faq"><b>Questions</b><small>Quick answers</small></a></div><div><strong>Contact</strong><a href="#contact"><b>Start a project</b><small>Email me</small></a></div></div></nav>
+<div id="mega" hidden><div><strong>Work</strong><a href="#work"><b>My approach</b><small>A look of your own</small></a><a href="#what"><b>What I do</b><small>Before and after</small></a><a href="#space"><b>3D color</b><small>See color in a cube</small></a></div><div><strong>Services</strong><a href="#services"><b>Services</b><small>Film, music, documentary</small></a><a href="#how"><b>How we work</b><small>Four simple steps</small></a><a href="#terms"><b>Working terms</b><small>Test grade and delivery</small></a></div><div><strong>About</strong><a href="#about"><b>About me</b><small>Who I am</small></a><a href="#rhead"><b>Reviews</b><small>From clients</small></a><a href="#faq"><b>Questions</b><small>Quick answers</small></a></div><div><strong>Contact</strong><a href="#contact"><b>Start a project</b><small>Email me</small></a><a id="igm" hidden target="_blank" rel="noopener"><b>Instagram</b><small>See my videos</small></a></div></div></nav>
 <noscript><p><a href="#services">Services</a> <a href="#about">About</a> <a href="#contact">Contact</a></p></noscript>
 <div class="stage">
+<div class="banner"><canvas id="poster" width="640" height="800" aria-hidden="true"></canvas><video id="reelv" muted loop playsinline preload="metadata" aria-label="Showreel" hidden></video>
 <header class="hero">
 <h1>Your story, graded with care.</h1>
 <p class="dim">Natural skin tones, matched shots and a look made for your film, music video or documentary. See a free test shot before you decide.</p>
 <div class="cta"><a href="#contact">Get a free test shot</a><a href="#work">See my work</a></div>
 </header>
+<button id="sound" hidden>Play sound</button></div>
 <div class="viewer">
 <canvas id="before" width="640" height="360" aria-label="Ungraded frame"></canvas>
 <canvas id="after" width="640" height="360" aria-label="Graded frame"></canvas>
@@ -142,10 +158,6 @@ nav{margin-inline:calc(-1 * var(--space-4));padding-inline:var(--space-4)}
 <div class="toggle"><button id="tb">BEFORE</button><button id="ta">AFTER</button></div>
 </div>
 </div>
-<section id="reel" hidden>
-<h2>Showreel</h2>
-<video id="reelv" controls playsinline preload="metadata"></video>
-</section>
 <div class="changed">
 <p><strong>What the grade changed</strong><span id="name" hidden></span></p>
 <ul id="chg"></ul>
@@ -226,6 +238,12 @@ nav{margin-inline:calc(-1 * var(--space-4));padding-inline:var(--space-4)}
 <div class="mail"><span id="email">Pigmentathecolorist@gmail.com</span><a class="mailme" href="mailto:Pigmentathecolorist@gmail.com?subject=Color%20grading%20project">Email me</a></div>
 <div class="cta"><a id="ig" hidden target="_blank" rel="noopener">Instagram</a><a id="wa" hidden target="_blank" rel="noopener">WhatsApp</a></div>
 </section>
+<footer class="end">
+<p class="credit">A film by <span>you.</span><br>Color by <span>Maisam.</span></p>
+<p class="list">Films, music videos, documentaries, commercials</p>
+<p><a id="igf" hidden target="_blank" rel="noopener">Instagram</a></p>
+<svg class="giant" viewBox="0 0 600 190" aria-hidden="true"><text x="0" y="180" textLength="600" lengthAdjust="spacingAndGlyphs">MAISAM</text></svg>
+</footer>
 </div>
 <script>
 // Each look: sky top, horizon, sun, ground, figure. Replace with your own frames later.
@@ -314,9 +332,13 @@ const ask=()=>{if(!wait){wait=true;requestAnimationFrame(spotlight)}};
 addEventListener("scroll",ask,{passive:true});addEventListener("resize",ask);new ResizeObserver(ask).observe(document.body);ask()})();
 // Contact links: put your full Instagram link, and WhatsApp number with country code (digits only)
 const INSTAGRAM="",WHATSAPP="";
-for(const[id,url]of[["ig",INSTAGRAM],["wa",WHATSAPP&&"https://wa.me/"+WHATSAPP]])if(url){const a=document.getElementById(id);a.href=url;a.hidden=false}
+for(const[id,url]of[["ig",INSTAGRAM],["igf",INSTAGRAM],["igm",INSTAGRAM],["wa",WHATSAPP&&"https://wa.me/"+WHATSAPP]])if(url){const a=document.getElementById(id);a.href=url;a.hidden=false}
 // Upload showreel.mp4 and photo.jpg next to index.html to show them
-(()=>{const v=document.getElementById("reelv");v.onloadedmetadata=()=>document.getElementById("reel").hidden=false;v.src="showreel.mp4";
+(()=>{const v=document.getElementById("reelv"),snd=document.getElementById("sound"),cv=document.getElementById("poster");
+const t=document.createElement("canvas");t.width=640;t.height=360;draw(t,L[0].c);cv.getContext("2d").drawImage(t,180,0,288,360,0,0,640,800);
+const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+v.onloadedmetadata=()=>{v.hidden=false;cv.hidden=true;snd.hidden=false;if(calm)v.controls=true;else v.play().catch(()=>v.controls=true)};
+snd.onclick=()=>{v.muted=!v.muted;v.play();snd.textContent=v.muted?"Play sound":"Mute"};v.src="showreel.mp4";
 const m=document.getElementById("me");const up=()=>m.hidden=!m.naturalWidth;m.onload=up;if(m.complete)up()})();
 // Mega menu
 (()=>{const b=document.getElementById("mbtn"),m=document.getElementById("mega");

@@ -14,7 +14,7 @@ Add your work by uploading files with these exact names, in small letters, next 
 |---|---|
 | Before and after, project 1 | `1-before.jpg` and `1-after.jpg` |
 | Projects 2 to 6 | `2-before.jpg` and `2-after.jpg`, up to `6-` |
-| Showreel | `showreel.mp4` |
+| Showreel, plays in the top banner without sound until tapped | `showreel.mp4` |
 | Other videos | `video1.mp4`, `video2.mp4`, `video3.mp4` |
 | Your photo | `photo.jpg` |
 
