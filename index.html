@@ -5,133 +5,134 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Maisam Colorist | Color grading for film, music video and documentary</title>
 <meta name="description" content="Maisam is a remote colorist using DaVinci Resolve for films, music videos, documentaries and commercials.">
-<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;800&display=swap">
 <style>
-/* Layout: big wipe viewer + scope, then looks, services, about, contact. Neutral grey like a grading suite, so only the footage carries color. */
-:root{--bg:#090909;--panel:#131315;--line:#2a2a2e;--fg:#f6f6f6;--dim:#a2a2a8;--brand:#970B2D;--accent:#f0597a;color-scheme:dark;
---d:"Roboto",system-ui,sans-serif;--h:"Roboto",system-ui,sans-serif;--m:"Roboto",system-ui,sans-serif}
-body{background:var(--bg);color:var(--fg);font:16px/1.6 var(--d)}
-.wrap{max-width:980px;margin:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 56px}
-nav{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font:13px var(--m)}
-nav a{color:var(--dim);text-decoration:none;margin-left:16px}
-h1{font-stretch:125%;font-weight:800;font-size:clamp(2.2rem,8vw,4.6rem);line-height:1;margin:48px 0 12px;text-wrap:balance}
-h2{font-stretch:125%;font-size:1.4rem;margin:56px 0 16px}
-p{max-width:60ch}.dim{color:var(--dim)}
-.viewer{position:relative;aspect-ratio:16/9;margin-top:28px;background:#000;overflow:hidden}
+/* Hallmark · redesign: full · theme: brand (#970B2D on neutral black) · genre: editorial · shape: photographic · job: hire */
+/* waived: 22 7b neutral grey with no tint is deliberate, a tint would shift how the graded pictures look */
+/* waived: 38iii the two-colour headings are the owner's request */
+/* waived: the Roboto display face is the owner's chosen look; the drawn sample frames stay until the owner uploads real stills */
+/* dropped "DaVinci Resolve colorist" · 54 eyebrow, the software is named in About and Questions */
+:root{color-scheme:dark;
+--color-paper:oklch(16% 0 0);--color-paper-2:oklch(20.5% 0 0);--color-paper-3:oklch(12% 0 0);--color-rule:oklch(31% 0 0);
+--color-ink:oklch(96% 0 0);--color-ink-2:oklch(80% 0 0);--color-muted:oklch(58% 0 0);
+--color-accent:oklch(43% .165 17);--color-accent-ink:oklch(98% 0 0);--color-mark:oklch(72% .17 12);--color-star:oklch(84% .15 80);
+--color-scrim:oklch(4% 0 0);
+--font-display:"Roboto",system-ui,sans-serif;--font-body:"Roboto",system-ui,sans-serif;
+--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-6:24px;--space-8:32px;--space-12:48px;--space-16:64px;--space-24:96px;
+--radius:12px;--radius-pill:999px}
+*,*::before,*::after{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--color-paper);color:var(--color-ink);font:400 17px/1.6 var(--font-body)}
+img{max-width:100%}[hidden]{display:none!important}
+.wrap{max-width:1120px;margin-inline:auto;padding-left:max(var(--space-4),env(safe-area-inset-left,0px));padding-right:max(var(--space-4),env(safe-area-inset-right,0px));padding-bottom:var(--space-16)}
+h1,h2,h3{font-family:var(--font-display);overflow-wrap:break-word;min-width:0;text-wrap:balance;letter-spacing:-.035em}
+h1{font-size:clamp(2.75rem,8vw,4.75rem);line-height:1.02;font-weight:800;margin:0 0 var(--space-4)}
+h2{font-size:clamp(2rem,5.5vw,3rem);line-height:1.08;font-weight:800;margin:var(--space-24) 0 var(--space-6)}
+h3{font-size:1.5rem;line-height:1.2;margin:0 0 var(--space-2)}
+h2[id]{scroll-margin-top:96px}
+p{max-width:60ch;margin:0 0 var(--space-4)}.dim{color:var(--color-ink-2)}
+a,button,input,textarea,summary{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer}
+button:disabled{color:var(--color-ink-2);background:var(--color-paper-3);cursor:wait}.rev>button:disabled{background:var(--color-paper-3);color:var(--color-ink-2);border-color:var(--color-rule)}
+::selection{background:var(--color-accent);color:var(--color-accent-ink)}input,textarea{caret-color:var(--color-mark)}html{scrollbar-color:var(--color-rule) var(--color-paper)}
+:focus-visible{outline:2px solid var(--color-mark);outline-offset:3px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--space-2);padding-block:var(--space-3);background:var(--color-paper);border-bottom:1px solid var(--color-rule)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--color-paper);z-index:10}
+#mbtn{border:1px solid var(--color-rule);border-radius:var(--radius-pill);padding:var(--space-2) var(--space-6);font-weight:500}
+#mbtn[aria-expanded=true]{background:var(--color-accent);color:var(--color-accent-ink)}
+#mega{flex-basis:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-6) var(--space-4);background:var(--color-paper-2);border-radius:var(--radius);padding:var(--space-4);max-height:70vh;overflow:auto}
+#mega strong{display:block;color:var(--color-mark);font-size:.875rem;font-weight:500}
+#mega a{display:block;padding-block:var(--space-2);text-decoration:none;line-height:1.3}
+#mega b{display:block;font-weight:700;font-size:1rem}#mega small{display:block;color:var(--color-ink-2);font-size:.875rem}
+.stage{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-8);padding-top:var(--space-12);align-items:center}
+.cta{display:flex;flex-wrap:wrap;gap:var(--space-3);margin-top:var(--space-6)}
+.cta a,.mailme,.rev>button{display:inline-block;text-align:center;text-decoration:none;font-weight:700;border-radius:var(--radius-pill);padding:var(--space-3) var(--space-8);border:1px solid var(--color-accent);white-space:nowrap}
+.cta a:first-child,.mailme,.rev>button{background:var(--color-accent);color:var(--color-accent-ink)}
+.cta a:hover,.mailme:hover,.rev>button:hover{border-color:var(--color-mark)}
+video{display:block;width:100%;border-radius:var(--radius)}
+.viewer{position:relative;aspect-ratio:16/9;background:var(--color-paper-3);border-radius:var(--radius);overflow:hidden}
 canvas{display:block;width:100%;height:100%}
 #after{position:absolute;inset:0}
-.wipe{position:absolute;top:0;bottom:0;width:2px;background:var(--accent);pointer-events:none}
-.tag{position:absolute;top:8px;font:12px var(--m);background:#000a;padding:2px 8px}
+.wipe{position:absolute;top:0;bottom:0;width:2px;background:var(--color-mark);pointer-events:none}
+.tag{position:absolute;top:var(--space-2);font-size:.875rem;background:var(--color-paper-3);padding:0 var(--space-2);border-radius:var(--space-1)}
 .viewer input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0;touch-action:pan-y}
-.viewer:focus-within{outline:2px solid var(--accent)}
-.scope{height:120px;background:#000;margin-top:2px}
-.meta{font:12px var(--m);color:var(--dim);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:8px}
-.looks{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-@media(min-width:720px){.looks{grid-template-columns:repeat(4,1fr)}}
-button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
-.looks button{border-bottom:2px solid transparent;padding-bottom:6px}
-.looks button[aria-pressed=true]{border-color:var(--accent)}
-.looks canvas{aspect-ratio:16/9;height:auto}
-button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-dl{display:grid;gap:0;margin:0}dl div{border-top:1px solid var(--line);padding:14px 0}
-dt{font-weight:700}dd{margin:0;color:var(--dim)}
-.mail{display:flex;gap:12px;flex-wrap:wrap;align-items:center;background:var(--panel);padding:16px;font-family:var(--m)}
-.mail button{background:var(--accent);color:#0e0e10;padding:8px 16px}
-nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-block:14px;letter-spacing:.08em}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
-nav strong{color:var(--accent)}
-.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
-.cta a{padding:10px 20px;border:1px solid var(--accent);color:var(--accent);text-decoration:none;font-weight:700}
-.cta a:first-child{background:var(--accent);color:var(--bg)}
-h2{margin-top:80px;padding-top:24px;border-top:1px solid var(--line)}
-.viewer{box-shadow:0 30px 60px -20px #000;border:1px solid var(--line)}
-.looks button{transition:transform .25s;transform:perspective(600px)}
-.looks button:hover{transform:perspective(600px) rotateX(8deg) rotateY(-8deg) translateY(-6px)}
-@media(prefers-reduced-motion:reduce){.looks button{transition:none}}
-#cube{height:auto;aspect-ratio:4/3;max-width:640px;margin:auto;background:#000;touch-action:pan-y;cursor:grab}
-.work{margin-bottom:24px}.work .viewer{aspect-ratio:auto;margin-top:0}.work img{display:block;width:100%}.work img+img{position:absolute;inset:0;height:100%;object-fit:cover}
-#add{display:grid;gap:12px;background:var(--panel);padding:16px;margin-bottom:24px}#add input{font:inherit;max-width:100%}#add button{background:var(--accent);color:var(--bg);padding:10px 20px;justify-self:start;font-weight:700}
-.del{color:var(--dim);text-decoration:underline}
-body{font-size:17px;line-height:1.7}
-h1,h2,dt,nav strong{font-family:var(--h);font-stretch:normal;letter-spacing:-.01em}
-h1{font-weight:700;font-size:clamp(2rem,6vw,3.4rem);line-height:1.15}
-h2{font-weight:700;font-size:1.5rem;line-height:1.3}
-dt{font-weight:600}
-nav{font-size:14px;letter-spacing:0}nav strong{letter-spacing:.06em}
-.meta,.tag{font-size:13px}
-.cta a,.mail button,#add button{font-weight:600;border-radius:4px}
-.hero{text-align:center}.hero p{margin-inline:auto}.hero .cta{justify-content:center}
-.hero h1{font-weight:800;font-size:clamp(2.4rem,9vw,4.8rem);line-height:1.08;letter-spacing:-.03em;margin-top:64px}
-h1 em{display:block;font-weight:500;color:var(--accent)}
-h2{text-align:center;font-weight:800;font-size:clamp(1.6rem,5vw,2.2rem)}
-.cta a{border-radius:999px;padding:12px 26px}
-.feat{display:grid;gap:20px;align-items:center;margin-bottom:48px}.feat .viewer{margin:0;border-radius:12px}
-@media(min-width:720px){.feat{grid-template-columns:2fr 3fr}.feat:nth-child(even)>div:first-child{order:2}.feat:nth-child(even){grid-template-columns:3fr 2fr}}
-.feat b{color:var(--accent);font:800 2rem var(--h)}.feat h3{font:800 1.4rem var(--h);margin:4px 0}
-details{border-top:1px solid var(--line);padding:14px 0}summary{cursor:pointer;font-weight:600}
-.seg{display:flex;justify-content:center;gap:8px;margin-top:12px}
-.seg button{border:1px solid var(--line);padding:6px 18px}
-.seg button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
-h1,h2,.feat h3{letter-spacing:-.045em}
-.hero h1{font-weight:800;line-height:1.02}h1 em{font-style:normal;font-weight:800}
-h2{border:0;line-height:1.1;font-size:clamp(2rem,7vw,3rem)}
-.eyebrow{color:var(--accent);font-weight:700;font-size:13px;letter-spacing:.2em;text-transform:uppercase;margin:48px auto -40px}
-.cta a,.cta a:first-child,.mail button,#add button{border-radius:999px;border-color:var(--brand);color:#fff}
-.cta a:first-child,.mail button,#add button{background:var(--brand);box-shadow:0 8px 40px -6px var(--brand)}
-.cta a{padding:15px 30px;font-size:17px}
-nav strong{color:var(--fg)}nav strong::first-letter{color:var(--accent)}
-.viewer,.feat .viewer{border-radius:22px;border:1px solid var(--line)}
-.mail{border-radius:22px;border:1px solid var(--line);justify-content:center;padding:28px 16px}
-details summary{list-style:none;display:flex;justify-content:space-between;gap:12px}summary::after{content:"+";color:var(--accent);font-size:22px}details[open] summary::after{content:"\2212"}
-.toggle{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);z-index:2;display:flex;background:#000b;border:1px solid var(--line);border-radius:999px;padding:4px}
-.toggle button{padding:5px 16px;border-radius:999px;font-weight:700;font-size:12px;letter-spacing:.1em;color:#fff}.toggle button:active{background:var(--brand)}
-.light{background:#fafafa;color:#111;border-radius:40px;padding:8px 20px 24px;margin-top:80px;--line:#ddd;--dim:#55555c}
-.light h2{margin-top:24px}.light h2 span{display:block;color:var(--brand)}
-.light dl{gap:12px}.light dl div{background:#fff;border:1px solid var(--line);border-radius:22px;padding:18px 20px}
-.count{text-align:center;margin-inline:auto;font-weight:800;font-size:2.4rem;color:var(--accent)}
-.rev{display:grid;gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:20px}
-.rev input,.rev textarea{display:block;box-sizing:border-box;width:100%;font:inherit;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
-.rev button{background:var(--brand);color:#fff;border-radius:999px;padding:13px;font-weight:700;text-align:center}
-blockquote{margin:0 0 16px;border:1px solid var(--line);background:var(--panel);border-radius:22px;padding:20px;font-weight:700}blockquote footer{font-weight:400;color:var(--dim);margin-top:8px}
-.viewer{will-change:transform}.work .meta{margin-top:18px}
-.feat>div:first-child{position:relative;z-index:3}.feat>div:first-child h3{color:#fff}.feat>div:first-child p{color:#e4e4e8;font-size:18px}.feat>div:first-child b{color:var(--accent)}
-:root{--bg:#2a030d;--panel:#3b0713;--line:#6b1c30;--dim:#d3b6bd;--accent:#ff7d97}
-.cta a:first-child,.mail button,.rev button{border:1px solid #d8456a}
-.light{--dim:#55555c;--line:#ddd}
-.mail{flex-direction:column}.mail button{padding:15px 34px;font-size:17px}
-.changed{position:relative;z-index:3;margin-top:16px;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:18px}
-.changed p{margin:0 0 6px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}.changed p span{color:var(--dim)}
-.changed ul{list-style:none;margin:0;padding:0}.changed li{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
-.changed i{width:34px;height:34px;border-radius:50%;border:1px solid #fff5;flex:none}.changed em{font-style:normal;color:var(--dim)}
-.changed li div{margin-left:6px;min-width:0;line-height:1.35}.changed b,.changed li span{display:block}.changed li span{color:var(--dim);font-size:15px}
-#work,#work+p,#work+p+dl{position:relative;z-index:3}#work+p,#work+p+dl dd{color:#e4e4e8}
-.mailme{background:var(--brand);color:#fff;border:1px solid #d8456a;border-radius:999px;padding:15px 44px;font-weight:700;text-decoration:none;box-shadow:0 8px 40px -6px var(--brand)}
-h2[id]{scroll-margin-top:90px}nav{align-items:center}
-#mbtn{border:1px solid var(--line);border-radius:999px;padding:8px 20px;font-weight:700;text-align:center}#mbtn[aria-expanded=true]{background:var(--brand)}
-#mega{flex-basis:100%;display:grid;grid-template-columns:repeat(2,1fr);gap:18px 14px;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:18px;max-height:70vh;overflow:auto;letter-spacing:0}
-#mega strong{display:block;color:var(--accent);font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:4px}
-#mega a{display:block;margin:0;padding:8px 0;color:var(--fg);line-height:1.3}#mega b{display:block;font-size:16px}#mega small{display:block;color:var(--dim);font-size:13px}
-@media(min-width:720px){#mega{grid-template-columns:repeat(4,1fr)}}
-.stars{border:0;margin:0;padding:0;display:flex;flex-direction:row-reverse;justify-content:flex-end;gap:6px}.stars legend{padding:0;margin-bottom:2px}
-.rev .stars input{position:absolute;opacity:0;width:1px;height:1px}.stars label{font-size:36px;line-height:1.1;color:#8a5563;cursor:pointer}
-.stars input:checked~label{color:#ffc247}.stars input:focus-visible+label{outline:2px solid var(--accent)}.got{color:#ffc247;font-size:20px;letter-spacing:2px}
+.viewer:focus-within{outline:2px solid var(--color-mark)}
+.toggle{position:absolute;bottom:var(--space-2);left:50%;transform:translateX(-50%);z-index:2;display:flex;background:var(--color-paper-3);border-radius:var(--radius-pill);padding:var(--space-1)}
+.toggle button{padding:var(--space-1) var(--space-4);border-radius:var(--radius-pill);font-size:.875rem;font-weight:500}.toggle button:active{background:var(--color-accent)}
+.changed{position:relative;z-index:3;margin-top:var(--space-6)}
+.changed p{display:flex;justify-content:space-between}
+.changed ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr)}
+.changed li{display:flex;align-items:center;gap:var(--space-2);padding-block:var(--space-3);border-top:1px solid var(--color-rule)}
+.changed i{width:32px;height:32px;border-radius:50%;border:1px solid var(--color-muted);flex:none}
+.changed li div{margin-left:var(--space-2);min-width:0;line-height:1.3}.changed b,.changed li span{display:block}.changed li span{color:var(--color-ink-2);font-size:.9375rem}
+.work{margin-bottom:var(--space-8)}.work .viewer{aspect-ratio:auto}.work img{display:block;width:100%}.work img+img{position:absolute;inset:0;height:100%;object-fit:cover}
+.meta{color:var(--color-ink-2);font-size:.875rem;margin-top:var(--space-4)}
+.feat{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-6);align-items:center;margin-bottom:var(--space-16)}
+.feat>div:first-child{position:relative;z-index:3}
+dl{margin:0;display:grid;grid-template-columns:minmax(0,1fr);gap:0 var(--space-8)}
+dl div{border-top:1px solid var(--color-rule);padding-block:var(--space-4)}dt{font-weight:700}dd{margin:0;color:var(--color-ink-2)}
+#work,#work+p,#work+p+dl{position:relative;z-index:3}
+#cube{height:auto;aspect-ratio:4/3;max-width:640px;background:var(--color-paper-3);border-radius:var(--radius);touch-action:pan-y;cursor:grab;color:var(--color-muted)}
+.seg{display:flex;gap:var(--space-2);margin-top:var(--space-3)}
+.seg button{border:1px solid var(--color-rule);border-radius:var(--radius-pill);padding:var(--space-2) var(--space-6)}
+.seg button[aria-pressed=true]{border-color:var(--color-mark);color:var(--color-mark)}
+#me{display:block;width:160px;height:160px;object-fit:cover;border-radius:50%;margin-bottom:var(--space-6)}
+.count{font-weight:800;font-size:2.5rem;color:var(--color-mark);font-variant-numeric:tabular-nums}
+blockquote{margin:0 0 var(--space-4);border-top:1px solid var(--color-rule);padding-block:var(--space-4);font-size:1.25rem}blockquote footer{font-size:1rem;color:var(--color-ink-2);margin-top:var(--space-2)}
+.got{color:var(--color-star)}
+.rev{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-4);max-width:640px}
+.rev input,.rev textarea{display:block;width:100%;background:var(--color-paper-2);border:1px solid var(--color-muted);border-radius:var(--radius);padding:var(--space-3)}
+.stars{border:0;margin:0;padding:0;display:flex;flex-direction:row-reverse;justify-content:flex-end;gap:var(--space-2)}.stars legend{padding:0}
+.rev .stars input{position:absolute;opacity:0;width:1px;height:1px}.stars label{font-size:36px;line-height:1.2;color:var(--color-muted);cursor:pointer}
+.stars input:checked~label{color:var(--color-star)}.stars input:focus-visible+label{outline:2px solid var(--color-mark)}
+details{border-top:1px solid var(--color-rule);padding-block:var(--space-4)}
+summary{cursor:pointer;font-weight:500;list-style:none;display:flex;justify-content:space-between;gap:var(--space-3)}
+summary::after{content:"+";color:var(--color-mark)}details[open] summary::after{content:"\2212"}
+.mail{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-4)}.mail span{overflow-wrap:anywhere;font-size:1.25rem}
+@media(min-width:720px){
+#mega{grid-template-columns:repeat(4,minmax(0,1fr))}
+.feat{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}.feat:nth-child(even){grid-template-columns:minmax(0,3fr) minmax(0,2fr)}.feat:nth-child(even)>div:first-child{order:2}
+dl{grid-template-columns:repeat(2,minmax(0,1fr))}.changed ul{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 var(--space-4)}}
+@media(min-width:960px){.stage{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
+:root{--color-warm:oklch(22% .065 15);--color-warm-rule:oklch(40% .08 30);--color-gold:oklch(84% .1 82)}
+.stage,.stage+*{margin-inline:auto}.stage{grid-template-columns:minmax(0,1fr)!important;text-align:center;justify-items:center}
+.stage>header{max-width:760px}.stage>header p{margin-inline:auto}.stage .cta{justify-content:center}.stage>.viewer{width:100%;max-width:900px}
+.warm{background:var(--color-warm);border:1px solid var(--color-warm-rule);border-radius:24px;margin-top:var(--space-24);padding:var(--space-12) var(--space-6);text-align:center}
+.warm h2{margin-top:0}.warm>p,.warm h2+p{margin-inline:auto}
+.warm dl{text-align:center}.warm dl div{border-color:var(--color-warm-rule);padding-block:var(--space-6)}.warm dt{color:var(--color-gold);font-size:1.25rem}
+.warm .rev{margin-inline:auto;text-align:left}.warm .rev strong{text-align:center;font-size:1.25rem;line-height:1.4}
+.warm .rev input,.warm .rev textarea{background:var(--color-paper-3);border-color:var(--color-warm-rule)}
+.warm .stars{justify-content:center}.warm .stars legend{width:100%;text-align:center}.warm #rm{text-align:center}
+.warm .rev>button{background:var(--color-gold);border-color:var(--color-gold);color:var(--color-paper-3)}
+#work,#work+p,#work+p+dl{position:relative;z-index:3}
+@media(min-width:720px){.warm dl{grid-template-columns:repeat(3,minmax(0,1fr))}}
+:root{--color-light:oklch(97% 0 0);--color-light-card:oklch(100% 0 0);--color-light-rule:oklch(87% 0 0);--color-light-ink:oklch(18% 0 0);--color-light-ink-2:oklch(43% 0 0)}
+h2{font-size:clamp(2.25rem,8vw,4rem);line-height:1.04}h2 span{display:block;color:var(--color-mark)}
+.band{border-radius:40px;margin-top:var(--space-16);padding:var(--space-16) var(--space-6);margin-inline:calc(-1 * var(--space-2))}
+.band h2{margin-top:0}.band.warm{margin-top:var(--space-16);border-radius:40px}
+.warm h2 span{color:var(--color-gold)}
+.paper{--color-ink:var(--color-light-ink);--color-ink-2:var(--color-light-ink-2);--color-rule:var(--color-light-rule);--color-mark:var(--color-accent);background:var(--color-light);color:var(--color-ink)}
+.paper dl{gap:var(--space-3)}.paper dl div{background:var(--color-light-card);border:1px solid var(--color-light-rule);border-radius:24px;padding:var(--space-6)}.paper dt{font-size:1.25rem}
+.paper details{padding-block:var(--space-6);font-size:1.125rem}
+.brand{background:var(--color-accent);color:var(--color-accent-ink);text-align:center}
+.brand h2 span{color:var(--color-gold)}.brand .mail{align-items:center}.brand .cta{justify-content:center}
+.brand .mailme{background:var(--color-light);border-color:var(--color-light);color:var(--color-light-ink);font-size:1.125rem}
+.brand :focus-visible{outline-color:var(--color-gold)}
+@media(min-width:720px){.band{padding:var(--space-24) var(--space-12);margin-inline:0}}
+nav{margin-inline:calc(-1 * var(--space-4));padding-inline:var(--space-4)}
 </style>
 </head>
 <body>
 <div class="wrap">
 <nav><strong>MAISAM COLORIST</strong><button id="mbtn" aria-expanded="false" aria-controls="mega">Menu</button>
-<div id="mega" hidden><div><strong>Work</strong><a href="#work"><b>My approach</b><small>A look made for you</small></a><a href="#what"><b>What I do</b><small>Before and after</small></a><a href="#space"><b>3D color</b><small>See color in a cube</small></a></div><div><strong>Services</strong><a href="#services"><b>Services</b><small>Film, music, documentary</small></a><a href="#how"><b>How we work</b><small>Four simple steps</small></a><a href="#terms"><b>Working terms</b><small>Test grade and delivery</small></a></div><div><strong>About</strong><a href="#about"><b>About me</b><small>Who I am</small></a><a href="#rhead"><b>Reviews</b><small>From clients</small></a><a href="#faq"><b>Questions</b><small>Quick answers</small></a></div><div><strong>Contact</strong><a href="#contact"><b>Start a project</b><small>Email me</small></a></div></div></nav>
+<div id="mega" hidden><div><strong>Work</strong><a href="#work"><b>My approach</b><small>A look of your own</small></a><a href="#what"><b>What I do</b><small>Before and after</small></a><a href="#space"><b>3D color</b><small>See color in a cube</small></a></div><div><strong>Services</strong><a href="#services"><b>Services</b><small>Film, music, documentary</small></a><a href="#how"><b>How we work</b><small>Four simple steps</small></a><a href="#terms"><b>Working terms</b><small>Test grade and delivery</small></a></div><div><strong>About</strong><a href="#about"><b>About me</b><small>Who I am</small></a><a href="#rhead"><b>Reviews</b><small>From clients</small></a><a href="#faq"><b>Questions</b><small>Quick answers</small></a></div><div><strong>Contact</strong><a href="#contact"><b>Start a project</b><small>Email me</small></a></div></div></nav>
+<noscript><p><a href="#services">Services</a> <a href="#about">About</a> <a href="#contact">Contact</a></p></noscript>
+<div class="stage">
 <header class="hero">
-<p class="eyebrow">DaVinci Resolve colorist</p>
-<h1>Every frame<em>deserves to be felt.</em></h1>
-<p class="dim">Color grading for films, music videos, documentaries and commercials. Send me your footage and the feeling you want, and I'll shape the color around your story.</p>
-<div class="cta"><a href="#contact">Get your project graded</a><a href="#work">See my work</a></div>
+<h1>Your story, graded with care.</h1>
+<p class="dim">Natural skin tones, matched shots and a look made for your film, music video or documentary. See a free test shot before you decide.</p>
+<div class="cta"><a href="#contact">Get a free test shot</a><a href="#work">See my work</a></div>
 </header>
-<section id="reel" hidden>
-<h2>Showreel</h2>
-<video id="reelv" controls playsinline preload="metadata" style="display:block;width:100%;border-radius:22px"></video>
-</section>
 <div class="viewer">
 <canvas id="before" width="640" height="360" aria-label="Ungraded frame"></canvas>
 <canvas id="after" width="640" height="360" aria-label="Graded frame"></canvas>
@@ -140,6 +141,11 @@ h2[id]{scroll-margin-top:90px}nav{align-items:center}
 <input type="range" id="pos" min="0" max="100" value="50" aria-label="Before and after wipe position">
 <div class="toggle"><button id="tb">BEFORE</button><button id="ta">AFTER</button></div>
 </div>
+</div>
+<section id="reel" hidden>
+<h2>Showreel</h2>
+<video id="reelv" controls playsinline preload="metadata"></video>
+</section>
 <div class="changed">
 <p><strong>What the grade changed</strong><span id="name" hidden></span></p>
 <ul id="chg"></ul>
@@ -149,33 +155,37 @@ h2[id]{scroll-margin-top:90px}nav{align-items:center}
 <div id="pairs"></div>
 <div id="vids"></div>
 </section>
-<h2 id="what">What I do with your footage</h2>
+<h2 id="what">What I do with <span>your footage.</span></h2>
 <div id="feats"></div>
-<h2 id="work">No copied looks.<br>A look made for you.</h2>
-<p class="dim" style="text-align:center;margin-inline:auto">I don't copy trending grades. I build each look from your footage and your story.</p>
+<section class="band warm">
+<h2 id="work">Your film deserves <span>its own look.</span></h2>
+<p class="dim">I don’t copy trending grades. I build each look from your footage and your story.</p>
 <dl>
 <div><dt>Your story comes first</dt><dd>You tell me the feeling, the place and the people in your film.</dd></div>
 <div><dt>Built from your footage</dt><dd>I shape the color around your light, your locations and skin tones.</dd></div>
 <div><dt>Made for your project</dt><dd>You see a test frame, give your notes, and we refine it together.</dd></div>
 </dl>
 <div id="looks" hidden></div>
-<h2 id="space">Color in 3D</h2>
+</section>
+<h2 id="space">See your color <span>in 3D.</span></h2>
 <p class="dim">Every dot is a color from the frame above. Drag sideways to turn the cube, and compare the flat log with the grade.</p>
 <canvas id="cube" width="640" height="480" aria-label="Rotating 3D cube of the colors in the frame"></canvas>
 <div class="seg"><button id="cLog" aria-pressed="false">Log</button><button id="cGrade" aria-pressed="true">Grade</button></div>
-<h2 id="services">Services</h2>
+<section class="band paper">
+<h2 id="services">What I can <span>grade for you.</span></h2>
 <dl>
 <div><dt>Film and short film grading</dt><dd>Shot matching, look development and final delivery.</dd></div>
 <div><dt>Commercials and music videos</dt><dd>Stylised looks with accurate product and skin color.</dd></div>
 <div><dt>Documentary grading</dt><dd>Natural, consistent color across different cameras and lighting.</dd></div>
 <div><dt>LUT design</dt><dd>Custom LUTs built for your camera and project.</dd></div>
 </dl>
-<h2 id="about">About</h2>
-<img id="me" alt="Maisam" hidden style="display:block;width:160px;height:160px;object-fit:cover;border-radius:50%;margin:0 auto 20px;border:3px solid var(--brand)">
+</section>
+<h2 id="about">The person <span>behind the grade.</span></h2>
+<img id="me" alt="Maisam" src="photo.jpg" hidden>
 <p class="dim">I'm Maisam, a colorist working from my home studio in DaVinci Resolve. I work online with clients around the world.</p>
 <p class="dim">I care about natural skin tones, matching shots and a look that fits your story. You can judge my work by the before and after frames. Send me your footage details and tell me the feeling you want.</p>
-<section class="light">
-<h2 id="how">How we work.<span>Simple and clear.</span></h2>
+<section class="band paper">
+<h2 id="how">How we work. <span>Simple and clear.</span></h2>
 <dl>
 <div><dt>1. Tell me about your project</dt><dd>Length, camera, deadline and any reference looks.</dd></div>
 <div><dt>2. Send your footage</dt><dd>Share it through an online file link.</dd></div>
@@ -183,33 +193,39 @@ h2[id]{scroll-margin-top:90px}nav{align-items:center}
 <div><dt>4. Get the final files</dt><dd>Delivered online in the format you need.</dd></div>
 </dl>
 </section>
-<h2 id="terms">Working terms</h2>
+<h2 id="terms">Try me first. <span>Then decide.</span></h2>
 <dl>
 <div><dt>Free test grade</dt><dd>Send one short shot and I will grade it free, so you can see my work on your own footage.</dd></div>
 <div><dt>Delivery time and changes</dt><dd>We agree on the deadline and the number of changes before I start.</dd></div>
 <div><dt>Sending files</dt><dd>Share your footage through an online file link.</dd></div>
 <div><dt>Payment</dt><dd>We agree on the price and payment method before work starts.</dd></div>
 </dl>
-<h2 id="rhead">Client reviews</h2>
+<section class="band warm">
+<h2 id="rhead">Client <span>reviews.</span></h2>
 <p id="count" class="count" hidden></p>
 <div id="reviews"></div>
 <form id="rev" class="rev">
-<strong>Worked with me? Leave a review.</strong>
+<strong>Worked with me? Your honest words help the next client decide.</strong>
 <label>Your name<input id="rn" required maxlength="60"></label>
 <label>Project<input id="rp" required maxlength="80"></label>
 <fieldset class="stars"><legend>Your rating</legend><input type="radio" name="star" id="s5" value="5" required><label for="s5" title="5 of 5 stars" aria-label="5 of 5 stars">★</label><input type="radio" name="star" id="s4" value="4" required><label for="s4" title="4 of 5 stars" aria-label="4 of 5 stars">★</label><input type="radio" name="star" id="s3" value="3" required><label for="s3" title="3 of 5 stars" aria-label="3 of 5 stars">★</label><input type="radio" name="star" id="s2" value="2" required><label for="s2" title="2 of 5 stars" aria-label="2 of 5 stars">★</label><input type="radio" name="star" id="s1" value="1" required><label for="s1" title="1 of 5 stars" aria-label="1 of 5 stars">★</label></fieldset>
 <label>Your review<textarea id="rt" rows="4" required maxlength="500"></textarea></label>
 <button>Send my review</button>
-<p id="rm" role="status" class="dim">After copying, paste it in an email to Pigmentathecolorist@gmail.com.</p>
+<p id="rm" role="status" class="dim">Your review goes to Pigmentathecolorist@gmail.com.</p>
 <textarea id="out" rows="5" readonly hidden aria-label="Your review to send"></textarea>
 </form>
-<h2 id="faq">Questions</h2>
+</section>
+<section class="band paper">
+<h2 id="faq">Questions? <span>Quick answers.</span></h2>
 <details><summary>What should I send you?</summary><p class="dim">Your footage, the camera you used, your deadline and any reference looks.</p></details>
 <details><summary>Which software do you use?</summary><p class="dim">DaVinci Resolve.</p></details>
 <details><summary>Can we work together from another country?</summary><p class="dim">Yes. I work online with clients worldwide.</p></details>
-<h2 id="contact">Ready to grade your project?</h2>
+</section>
+<section class="band brand">
+<h2 id="contact">Ready to grade <span>your project?</span></h2>
 <div class="mail"><span id="email">Pigmentathecolorist@gmail.com</span><a class="mailme" href="mailto:Pigmentathecolorist@gmail.com?subject=Color%20grading%20project">Email me</a></div>
-<div class="cta" style="justify-content:center"><a id="ig" hidden target="_blank" rel="noopener">Instagram</a><a id="wa" hidden target="_blank" rel="noopener">WhatsApp</a></div>
+<div class="cta"><a id="ig" hidden target="_blank" rel="noopener">Instagram</a><a id="wa" hidden target="_blank" rel="noopener">WhatsApp</a></div>
+</section>
 </div>
 <script>
 // Each look: sky top, horizon, sun, ground, figure. Replace with your own frames later.
@@ -232,7 +248,7 @@ const $=id=>document.getElementById(id);
 function scope(){const list=$("chg");list.replaceChildren();
 const pick=(id,x,y)=>`rgb(${[...$(id).getContext("2d").getImageData(x,y,1,1).data].slice(0,3)})`;
 for(const[title,text,x,y]of[["Sky","Color that sets the mood",100,15],["Light","Guides the eye to the story",430,215],["Shadows","Depth and contrast",400,330]]){
-const li=document.createElement("li");li.innerHTML=`<i></i><em>\u2192</em><i></i><div><b>${title}</b><span>${text}</span></div>`;
+const li=document.createElement("li");li.innerHTML=`<i></i><i></i><div><b>${title}</b><span>${text}</span></div>`;
 const[b,c]=li.querySelectorAll("i");b.style.background=pick("before",x,y);c.style.background=pick("after",x,y);
 b.title="Before";c.title="After";list.append(li)}}
 function wipe(){const v=$("pos").value;$("after").style.clipPath=`inset(0 0 0 ${v}%)`;$("wipe").style.left=v+"%"}
@@ -242,7 +258,7 @@ let pts=[],src="after",ang=.7,drag=null;
 function sample(){const p=$(src).getContext("2d").getImageData(0,0,640,360).data;pts=[];for(let k=0;k<p.length;k+=4*157)pts.push([p[k],p[k+1],p[k+2]]);cube()}
 function cube(){const x=$("cube").getContext("2d"),c=Math.cos(ang),s=Math.sin(ang);
 const pr=(r,g,b)=>{const X=r/255-.5,Y=g/255-.5,Z=b/255-.5,a=X*c-Z*s,z=X*s+Z*c,y=Y*.94-z*.34,d=Y*.34+z*.94,f=330*2.4/(2.4+d);return[320+a*f,240-y*f,d]};
-x.clearRect(0,0,640,480);x.strokeStyle="#555";
+x.clearRect(0,0,640,480);x.strokeStyle=getComputedStyle($("cube")).color;
 for(let i=0;i<8;i++)for(const bit of[1,2,4])if(!(i&bit)){const v=n=>pr(n&1?255:0,n&2?255:0,n&4?255:0),a=v(i),b=v(i|bit);x.beginPath();x.moveTo(a[0],a[1]);x.lineTo(b[0],b[1]);x.stroke()}
 pts.map(p=>[pr(...p),p]).sort((a,b)=>b[0][2]-a[0][2]).forEach(([q,p])=>{x.fillStyle=`rgb(${p})`;x.beginPath();x.arc(q[0],q[1],3,0,7);x.fill()})}
 for(const[id,v]of[["cLog","before"],["cGrade","after"]])$(id).onclick=()=>{src=v;$("cLog").setAttribute("aria-pressed",v==="before");$("cGrade").setAttribute("aria-pressed",v==="after");sample()};
@@ -272,7 +288,7 @@ catch(err){$("rm").textContent="Could not send. Please email Pigmentathecolorist
 $("tb").onclick=()=>{$("pos").value=100;wipe()};$("ta").onclick=()=>{$("pos").value=0;wipe()};
 [["Film look","I turn flat log footage into a rich, cinematic picture.",3],["Skin and sky","I keep skin natural while shaping skies and backgrounds.",0],["Style and mood","I build a look that matches the feeling of your story.",2]].forEach(([t,d,i],n)=>{
 const f=document.createElement("div");f.className="feat";
-f.innerHTML=`<div><b>0${n+1}</b><h3>${t}</h3><p class="dim">${d}</p></div><div class="viewer"><canvas width="640" height="360"></canvas><canvas width="640" height="360" style="position:absolute;inset:0;clip-path:inset(0 0 0 50%)"></canvas><div class="wipe" style="left:50%"></div><input type="range" value="50" aria-label="${t} before and after"></div>`;
+f.innerHTML=`<div><h3>${t}</h3><p class="dim">${d}</p></div><div class="viewer"><canvas width="640" height="360"></canvas><canvas width="640" height="360" style="position:absolute;inset:0;clip-path:inset(0 0 0 50%)"></canvas><div class="wipe" style="left:50%"></div><input type="range" value="50" aria-label="${t} before and after"></div>`;
 const[a,b]=f.querySelectorAll("canvas"),r=f.querySelector("input");draw(a,L[i].c,true);draw(b,L[i].c,false);
 r.oninput=()=>{b.style.clipPath=`inset(0 0 0 ${r.value}%)`;f.querySelector(".wipe").style.left=r.value+"%"};$("feats").append(f)});
 // Own work: upload 1-before.jpg + 1-after.jpg ... 6-*, and video1.mp4 ... video3.mp4 next to index.html
@@ -284,16 +300,16 @@ box.className="work";const v=document.createElement("div"),line=document.createE
 v.className="viewer";line.className="wipe";cap.className="meta";cap.textContent="Project "+n+" (drag to compare)";b.alt="Before";a.alt="After";
 r.type="range";r.value=50;r.setAttribute("aria-label","Project "+n+" before and after");const move=()=>{a.style.clipPath=`inset(0 0 0 ${r.value}%)`;line.style.left=r.value+"%"};r.oninput=move;move();
 v.append(b,a,line,r);box.append(v,cap);show()})}
-for(let n=1;n<=3;n++){const box=slot("vids"),v=document.createElement("video");v.controls=true;v.playsInline=true;v.preload="metadata";v.style.cssText="display:block;width:100%;border-radius:22px;margin-bottom:24px";
+for(let n=1;n<=3;n++){const box=slot("vids"),v=document.createElement("video");v.controls=true;v.playsInline=true;v.preload="metadata";v.style.marginBottom="24px";
 v.onloadedmetadata=()=>{box.append(v);show()};v.src="video"+n+".mp4"}})();
 // Scroll spotlight: the picture nearest the middle grows and the page around it darkens
 (()=>{const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;let wait=false;
 function spotlight(){wait=false;const mid=innerHeight/2,all=[...document.querySelectorAll(".viewer")];let best=null,top=0;
 const items=all.map(v=>{const r=v.getBoundingClientRect(),d=Math.abs(r.top+r.height/2-mid);let t=Math.max(0,1-d/(innerHeight*.55));t=t*t*(3-2*t);if(t>top){top=t;best=v}return[v,t]});
 const start=Math.min(1,scrollY/160);
-for(const[v,t]of items){const max=Math.min(1.18,(document.documentElement.clientWidth-4)/v.offsetWidth);
+for(const[v,t]of items){const max=innerWidth>=720?1.03:Math.min(1.18,(document.documentElement.clientWidth-4)/v.offsetWidth);
 if(!calm)v.style.transform=`scale(${.88+(max-.88)*t})`;
-const on=v===best;v.style.zIndex=on?2:"";v.style.boxShadow=on?`0 0 0 200vmax rgba(14,1,4,${(.7*t*start).toFixed(3)})`:"none"}}
+const on=v===best;v.style.zIndex=on?2:"";v.style.boxShadow=on?`0 0 0 200vmax color-mix(in oklab,var(--color-scrim) ${Math.round(70*t*start)}%,transparent)`:"none"}}
 const ask=()=>{if(!wait){wait=true;requestAnimationFrame(spotlight)}};
 addEventListener("scroll",ask,{passive:true});addEventListener("resize",ask);new ResizeObserver(ask).observe(document.body);ask()})();
 // Contact links: put your full Instagram link, and WhatsApp number with country code (digits only)
@@ -301,7 +317,7 @@ const INSTAGRAM="",WHATSAPP="";
 for(const[id,url]of[["ig",INSTAGRAM],["wa",WHATSAPP&&"https://wa.me/"+WHATSAPP]])if(url){const a=document.getElementById(id);a.href=url;a.hidden=false}
 // Upload showreel.mp4 and photo.jpg next to index.html to show them
 (()=>{const v=document.getElementById("reelv");v.onloadedmetadata=()=>document.getElementById("reel").hidden=false;v.src="showreel.mp4";
-const m=document.getElementById("me");m.onload=()=>m.hidden=false;m.src="photo.jpg"})();
+const m=document.getElementById("me");const up=()=>m.hidden=!m.naturalWidth;m.onload=up;if(m.complete)up()})();
 // Mega menu
 (()=>{const b=document.getElementById("mbtn"),m=document.getElementById("mega");
 const set=o=>{m.hidden=!o;b.setAttribute("aria-expanded",o);b.textContent=o?"Close":"Menu"};
