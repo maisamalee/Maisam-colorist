@@ -145,16 +145,16 @@ nav{margin-inline:calc(-1 * var(--space-4));padding-inline:var(--space-4)}
 <div class="stage">
 <div class="banner"><canvas id="poster" width="640" height="800" aria-hidden="true"></canvas><video id="reelv" muted loop playsinline preload="metadata" aria-label="Showreel" hidden></video>
 <header class="hero">
-<h1 class="credit">A film by <span>you.</span><br>Color by <span>Maisam.</span></h1>
+<h1 class="credit">Same shot.<br><span>New feeling.</span></h1>
 <p class="dim">Natural skin tones, matched shots and a look made for your film, music video or documentary. See a free test shot before you decide.</p>
 <div class="cta"><a href="#contact">Get a free test shot</a><a href="#work">See my work</a></div>
 </header>
 <button id="sound" hidden>Play sound</button></div>
 <div class="viewer">
-<canvas id="before" width="640" height="360" aria-label="Ungraded frame"></canvas>
-<canvas id="after" width="640" height="360" aria-label="Graded frame"></canvas>
+<canvas id="before" width="1280" height="720" aria-label="Rec.709 frame before grading"></canvas>
+<canvas id="after" width="1280" height="720" aria-label="Graded frame"></canvas>
 <div class="wipe" id="wipe"></div>
-<span class="tag" style="left:8px">LOG</span><span class="tag" style="right:8px">GRADE</span>
+<span class="tag" style="left:8px">REC.709</span><span class="tag" style="right:8px">GRADE</span>
 <input type="range" id="pos" min="0" max="100" value="50" aria-label="Before and after wipe position">
 <div class="toggle"><button id="tb">BEFORE</button><button id="ta">AFTER</button></div>
 </div>
@@ -181,9 +181,9 @@ nav{margin-inline:calc(-1 * var(--space-4));padding-inline:var(--space-4)}
 <div id="looks" hidden></div>
 </section>
 <h2 id="space">See your color <span>in 3D.</span></h2>
-<p class="dim">Every dot is a color from the frame above. Drag sideways to turn the cube, and compare the flat log with the grade.</p>
+<p class="dim">Every dot is a color from the frame above. Drag sideways to turn the cube, and compare Rec.709 with the grade.</p>
 <canvas id="cube" width="640" height="480" aria-label="Rotating 3D cube of the colors in the frame"></canvas>
-<div class="seg"><button id="cLog" aria-pressed="false">Log</button><button id="cGrade" aria-pressed="true">Grade</button></div>
+<div class="seg"><button id="cLog" aria-pressed="false">Rec.709</button><button id="cGrade" aria-pressed="true">Grade</button></div>
 <section class="band paper">
 <h2 id="services">What I can <span>grade for you.</span></h2>
 <dl>
@@ -264,8 +264,8 @@ if(flat){const d=x.getImageData(0,0,w,h),p=d.data;for(let i=0;i<p.length;i+=4){c
 }
 const $=id=>document.getElementById(id);
 function scope(){const list=$("chg");list.replaceChildren();
-const pick=(id,x,y)=>`rgb(${[...$(id).getContext("2d").getImageData(x,y,1,1).data].slice(0,3)})`;
-for(const[title,text,x,y]of[["Sky","Color that sets the mood",100,15],["Light","Guides the eye to the story",430,215],["Shadows","Depth and contrast",400,330]]){
+const pick=(id,x,y)=>`rgb(${[...$(id).getContext("2d").getImageData(x*2,y*2,1,1).data].slice(0,3)})`;
+for(const[title,text,x,y]of[["Sky","Color that sets the mood",80,60],["Skin","Warm and natural",366,122],["Grass","Depth in the background",60,300]]){
 const li=document.createElement("li");li.innerHTML=`<i></i><i></i><div><b>${title}</b><span>${text}</span></div>`;
 const[b,c]=li.querySelectorAll("i");b.style.background=pick("before",x,y);c.style.background=pick("after",x,y);
 b.title="Before";c.title="After";list.append(li)}}
@@ -273,7 +273,7 @@ function wipe(){const v=$("pos").value;$("after").style.clipPath=`inset(0 0 0 ${
 function show(i){draw($("before"),L[i].c,true);draw($("after"),L[i].c,false);$("name").textContent=L[i].n;scope();
 [...$("looks").children].forEach((b,j)=>b.setAttribute("aria-pressed",i===j));sample()}
 let pts=[],src="after",ang=.7,drag=null;
-function sample(){const p=$(src).getContext("2d").getImageData(0,0,640,360).data;pts=[];for(let k=0;k<p.length;k+=4*157)pts.push([p[k],p[k+1],p[k+2]]);cube()}
+function sample(){const p=$(src).getContext("2d").getImageData(0,0,1280,720).data;pts=[];for(let k=0;k<p.length;k+=4*631)pts.push([p[k],p[k+1],p[k+2]]);cube()}
 function cube(){const x=$("cube").getContext("2d"),c=Math.cos(ang),s=Math.sin(ang);
 const pr=(r,g,b)=>{const X=r/255-.5,Y=g/255-.5,Z=b/255-.5,a=X*c-Z*s,z=X*s+Z*c,y=Y*.94-z*.34,d=Y*.34+z*.94,f=330*2.4/(2.4+d);return[320+a*f,240-y*f,d]};
 x.clearRect(0,0,640,480);x.strokeStyle=getComputedStyle($("cube")).color;
@@ -304,16 +304,22 @@ try{const res=await fetch("https://api.web3forms.com/submit",{method:"POST",head
 const out=await res.json();if(!out.success)throw 0;$("rev").reset();$("rm").textContent="Thank you! Your review was sent."}
 catch(err){$("rm").textContent="Could not send. Please email Pigmentathecolorist@gmail.com."}btn.disabled=false};
 $("tb").onclick=()=>{$("pos").value=100;wipe()};$("ta").onclick=()=>{$("pos").value=0;wipe()};
-[["Film look","I turn flat log footage into a rich, cinematic picture.",3],["Skin and sky","I keep skin natural while shaping skies and backgrounds.",0],["Style and mood","I build a look that matches the feeling of your story.",2]].forEach(([t,d,i],n)=>{
+// Real frames: N-before.jpg is Rec.709, N-after.jpg is the grade
+const still=src=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src});
+const paint=(cv,i)=>cv.getContext("2d",{willReadFrequently:true}).drawImage(i,0,0,cv.width,cv.height);
+const pair=n=>Promise.all([still(n+"-before.jpg"),still(n+"-after.jpg")]);
+pair(1).then(([b,a])=>{paint($("before"),b);paint($("after"),a);scope();sample()}).catch(()=>{});
+[["Mood and light","I take a bright day and give it the weight your scene needs.",3,2],["Night color","I calm strong lights so the face stays the focus.",0,3],["Depth and focus","I shape the shadows so the eye goes where your story is.",2,4]].forEach(([t,d,i,n])=>{
 const f=document.createElement("div");f.className="feat";
-f.innerHTML=`<div><h3>${t}</h3><p class="dim">${d}</p></div><div class="viewer"><canvas width="640" height="360"></canvas><canvas width="640" height="360" style="position:absolute;inset:0;clip-path:inset(0 0 0 50%)"></canvas><div class="wipe" style="left:50%"></div><input type="range" value="50" aria-label="${t} before and after"></div>`;
+f.innerHTML=`<div><h3>${t}</h3><p class="dim">${d}</p></div><div class="viewer"><canvas width="1280" height="720" aria-label="Rec.709"></canvas><canvas width="1280" height="720" style="position:absolute;inset:0;clip-path:inset(0 0 0 50%)" aria-label="Graded"></canvas><div class="wipe" style="left:50%"></div><input type="range" value="50" aria-label="${t} before and after"></div>`;
 const[a,b]=f.querySelectorAll("canvas"),r=f.querySelector("input");draw(a,L[i].c,true);draw(b,L[i].c,false);
+pair(n).then(([x,y])=>{paint(a,x);paint(b,y)}).catch(()=>{});
 r.oninput=()=>{b.style.clipPath=`inset(0 0 0 ${r.value}%)`;f.querySelector(".wipe").style.left=r.value+"%"};$("feats").append(f)});
 // Own work: upload 1-before.jpg + 1-after.jpg ... 6-*, and video1.mp4 ... video3.mp4 next to index.html
 (()=>{const show=()=>document.getElementById("myfiles").hidden=false;
 const slot=id=>{const d=document.createElement("div");document.getElementById(id).append(d);return d};
 const find=name=>new Promise(done=>{const ext=["jpg","jpeg","png"];const next=()=>{if(!ext.length)return done(null);const i=new Image();i.onload=()=>done(i);i.onerror=next;i.src=name+"."+ext.shift()};next()});
-for(let n=1;n<=6;n++){const box=slot("pairs");Promise.all([find(n+"-before"),find(n+"-after")]).then(([b,a])=>{if(!a||!b)return;
+for(let n=5;n<=6;n++){const box=slot("pairs");Promise.all([find(n+"-before"),find(n+"-after")]).then(([b,a])=>{if(!a||!b)return;
 box.className="work";const v=document.createElement("div"),line=document.createElement("div"),r=document.createElement("input"),cap=document.createElement("div");
 v.className="viewer";line.className="wipe";cap.className="meta";cap.textContent="Project "+n+" (drag to compare)";b.alt="Before";a.alt="After";
 r.type="range";r.value=50;r.setAttribute("aria-label","Project "+n+" before and after");const move=()=>{a.style.clipPath=`inset(0 0 0 ${r.value}%)`;line.style.left=r.value+"%"};r.oninput=move;move();
@@ -339,6 +345,7 @@ const t=document.createElement("canvas");t.width=640;t.height=360;draw(t,L[0].c)
 const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
 v.onloadedmetadata=()=>{v.hidden=false;cv.hidden=true;snd.hidden=false;if(calm)v.controls=true;else v.play().catch(()=>v.controls=true)};
 snd.onclick=()=>{v.muted=!v.muted;v.play();snd.textContent=v.muted?"Play sound":"Mute"};v.src="showreel.mp4";
+still("2-after.jpg").then(i=>{const h=i.height,w=h*.8;cv.getContext("2d").drawImage(i,i.width*.47-w/2,0,w,h,0,0,640,800)}).catch(()=>{});
 const m=document.getElementById("me");const up=()=>m.hidden=!m.naturalWidth;m.onload=up;if(m.complete)up()})();
 // Mega menu
 (()=>{const b=document.getElementById("mbtn"),m=document.getElementById("mega");
