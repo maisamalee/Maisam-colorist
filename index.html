@@ -135,6 +135,8 @@ nav{margin-inline:calc(-1 * var(--space-4));padding-inline:var(--space-4)}
 .list{color:var(--color-ink-2)}
 .giant{display:block;width:100%;height:auto;fill:var(--color-accent);font-size:230px;margin-top:var(--space-8)}
 .banner h1.credit{font-size:clamp(3.5rem,15vw,8rem);letter-spacing:0;color:var(--color-ink-2)}.banner h1.credit span{color:var(--color-ink)}
+.banner>#slides{position:absolute;inset:0;filter:brightness(.8)}#slides img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;border-radius:0;opacity:0;transition:opacity 1.5s}#slides img.on{opacity:1}
+@media (max-width:719px){.banner>#slides{bottom:auto;height:54svh;filter:none}.banner:has(#slides:not([hidden]))>header{padding-top:47svh;background:linear-gradient(transparent 36svh,var(--color-paper) 54svh)}}
 </style>
 </head>
 <body>
@@ -143,7 +145,7 @@ nav{margin-inline:calc(-1 * var(--space-4));padding-inline:var(--space-4)}
 <div id="mega" hidden><div><strong>Work</strong><a href="#work"><b>My approach</b><small>A look of your own</small></a><a href="#what"><b>What I do</b><small>Before and after</small></a><a href="#space"><b>3D color</b><small>See color in a cube</small></a></div><div><strong>Services</strong><a href="#services"><b>Services</b><small>Film, music, documentary</small></a><a href="#how"><b>How we work</b><small>Four simple steps</small></a><a href="#terms"><b>Working terms</b><small>Test grade and delivery</small></a></div><div><strong>About</strong><a href="#about"><b>About me</b><small>Who I am</small></a><a href="#rhead"><b>Reviews</b><small>From clients</small></a><a href="#faq"><b>Questions</b><small>Quick answers</small></a></div><div><strong>Contact</strong><a href="#contact"><b>Start a project</b><small>Email me</small></a><a id="igm" hidden target="_blank" rel="noopener"><b>Instagram</b><small>See my videos</small></a></div></div></nav>
 <noscript><p><a href="#services">Services</a> <a href="#about">About</a> <a href="#contact">Contact</a></p></noscript>
 <div class="stage">
-<div class="banner"><canvas id="poster" width="640" height="800" aria-hidden="true"></canvas><video id="reelv" muted loop playsinline preload="metadata" aria-label="Showreel" hidden></video>
+<div class="banner"><canvas id="poster" width="640" height="800" aria-hidden="true"></canvas><div id="slides" aria-hidden="true"></div><video id="reelv" muted loop playsinline preload="metadata" aria-label="Showreel" hidden></video>
 <header class="hero">
 <h1 class="credit">Same shot.<br><span>New feeling.</span></h1>
 <p class="dim">Natural skin tones, matched shots and a look made for your film, music video or documentary. See a free test shot before you decide.</p>
@@ -343,9 +345,15 @@ for(const[id,url]of[["ig",INSTAGRAM],["igf",INSTAGRAM],["igm",INSTAGRAM],["wa",W
 (()=>{const v=document.getElementById("reelv"),snd=document.getElementById("sound"),cv=document.getElementById("poster");
 const t=document.createElement("canvas");t.width=640;t.height=360;draw(t,L[0].c);cv.getContext("2d").drawImage(t,180,0,288,360,0,0,640,800);
 const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
-v.onloadedmetadata=()=>{v.hidden=false;cv.hidden=true;snd.hidden=false;if(calm)v.controls=true;else v.play().catch(()=>v.controls=true)};
+v.onloadedmetadata=()=>{v.hidden=false;cv.hidden=true;document.getElementById("slides").hidden=true;snd.hidden=false;if(calm)v.controls=true;else v.play().catch(()=>v.controls=true)};
 snd.onclick=()=>{v.muted=!v.muted;v.play();snd.textContent=v.muted?"Play sound":"Mute"};v.src="showreel.mp4";
-still("2-after.jpg").then(i=>{const h=i.height,w=h*.8;cv.getContext("2d").drawImage(i,i.width*.47-w/2,0,w,h,0,0,640,800)}).catch(()=>{});
+// Background slideshow: [file, horizontal position that keeps the face in view on a phone]
+const SLIDES=[["2-after",46],["slide3",83],["slide1",56],["3-after",57],["slide5",72],["1-after",56],["slide2",55],["slide4",49],["slide6",50],["4-after",46]];
+const box=document.getElementById("slides");let cur=null,at=0;
+const turn=()=>{if(!v.hidden)return;if(document.hidden)return setTimeout(turn,5000);const[name,x]=SLIDES[at++%SLIDES.length],img=new Image();
+img.alt="";img.style.objectPosition=x+"% 50%";
+img.onload=()=>{box.append(img);img.getBoundingClientRect();img.classList.add("on");const old=cur;cur=img;if(old)setTimeout(()=>old.remove(),1600);if(!calm)setTimeout(turn,5000)};
+img.onerror=()=>{if(at<SLIDES.length*2)turn()};img.src=name+".jpg"};turn();
 const m=document.getElementById("me");const up=()=>m.hidden=!m.naturalWidth;m.onload=up;if(m.complete)up()})();
 // Mega menu
 (()=>{const b=document.getElementById("mbtn"),m=document.getElementById("mega");
